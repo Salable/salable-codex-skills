@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Salable phase eval result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phase", "scenario", "status", "summary", "checks", "resources", "artifacts", "cleanup"],
+  "properties": {
+    "phase": {
+      "type": "string",
+      "enum": ["init", "design", "develop", "cleanup"]
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pass", "fail", "blocked"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "evidence"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pass", "fail", "blocked", "warn", "skip"]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "products",
+        "plans",
+        "entitlements",
+        "productId",
+        "planIds",
+        "entitlementIds",
+        "owner",
+        "granteeId"
+      ],
+      "properties": {
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "entitlements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "productId": {
+          "type": "string"
+        },
+        "planIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entitlementIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner": {
+          "type": "string"
+        },
+        "granteeId": {
+          "type": "string"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changedFiles", "commandsRun", "testResults", "nextPrompt"],
+      "properties": {
+        "changedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commandsRun": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "testResults": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPrompt": {
+          "type": "string"
+        }
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["productIdsArchived", "planIdsArchived", "entitlementIdsDeleted", "warnings"],
+      "properties": {
+        "productIdsArchived": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "planIdsArchived": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entitlementIdsDeleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "cleanupAction"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "cleanupAction": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

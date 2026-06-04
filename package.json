@@ -1,0 +1,16 @@
+{
+  "name": "salable-codex-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/contracts.test.mjs",
+    "test:verbose": "node --test --test-reporter=spec test/contracts.test.mjs",
+    "eval": "node --test test/evals/*.test.mjs",
+    "eval:verbose": "node --test --test-reporter=spec test/evals/*.test.mjs"
+  },
+  "devDependencies": {
+    "smol-toml": "^1.4.2",
+    "yaml": "^2.8.1"
+  }
+}
