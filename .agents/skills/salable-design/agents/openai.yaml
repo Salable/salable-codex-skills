@@ -1,0 +1,4 @@
+interface:
+  display_name: "Salable Design"
+  short_description: "Design Salable Test Mode catalogs"
+  default_prompt: "Use $salable-design to design a Salable commercial model, execute requested Test Mode catalog work, and verify the resulting resources."

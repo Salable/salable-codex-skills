@@ -1,18 +1,37 @@
-# Salable Codex Skill
+# Salable Codex Skills And Agents
 
-Codex skill distribution repo for `salable-monetization`.
+This repo packages Salable guidance for Codex as three focused skills plus two optional Codex agent profiles.
+
+The old single `salable-monetization` skill has been replaced by a staged workflow:
+
+| Skill | Purpose |
+| --- | --- |
+| `salable-init` | Read-only readiness checks for API keys, MCP availability, project stack, SDK readiness, and next-step routing. |
+| `salable-design` | Commercial model design and Test Mode catalog provisioning for products, plans, entitlements, pricing, meters, and checkout settings. |
+| `salable-develop` | App-side integration for pricing pages, auth-backed checkout, entitlement checks, billing pages, usage, webhooks, Docker/runtime env wiring, and verification. |
+
+| Agent | Purpose |
+| --- | --- |
+| `salable_design_agent` | Catalog/design specialist for model definition and Test Mode Salable catalog writes. |
+| `salable_develop_agent` | Application integration specialist for payment-ready product code. |
+
+## Key Behavior
+
+- Test Mode catalog work can be executed directly when requested, then verified by readback.
+- Live Mode mutations or Test-to-Live promotion still require explicit user direction.
+- Runtime payment integrations require real app authentication before checkout, entitlement checks, subscription management, or account pages.
+- Checkout work is considered incomplete until the app has owner/grantee mapping, a pricing page, an authenticated checkout route, success and cancel/failure return routes, and an authenticated account/billing surface.
+- Secret keys stay server-side and must not be printed, committed, or exposed to browser code.
 
 ## Prerequisites
 
-You'll need a Salable API key, use your secret key:
+Use a Salable secret key in the environment that runs Codex:
 
 ```bash
-export SALABLE_API_KEY="your_api_key_here"
+export SALABLE_API_KEY="your_test_mode_secret_key"
 ```
 
-## Setting Up MCP for Codex
-
-Add the Salable MCP server with a single command:
+Add the Salable MCP server:
 
 ```bash
 codex mcp add salable \
@@ -20,23 +39,61 @@ codex mcp add salable \
   --bearer-token-env-var SALABLE_API_KEY
 ```
 
-## Install from GitHub (End Users)
+## Install From GitHub
 
-In Codex, paste:
+Use the Codex skill installer once per skill:
 
+```text
+Use the $skill-installer to install:
+- Repo: Salable/salable-codex-skills
+- Path: .agents/skills/salable-init
+
+Use the $skill-installer to install:
+- Repo: Salable/salable-codex-skills
+- Path: .agents/skills/salable-design
+
+Use the $skill-installer to install:
+- Repo: Salable/salable-codex-skills
+- Path: .agents/skills/salable-develop
 ```
-Use the `$skill-installer` to install 
-- Repo: `Salable/salable-codex-skills`
-- Path: `skills/salable-monetization`
-```
 
-## Manual Install
+Or install the skills manually:
 
 ```bash
 git clone https://github.com/Salable/salable-codex-skills.git
 cd salable-codex-skills
 mkdir -p ~/.agents/skills
-cp -R skills/salable-monetization ~/.agents/skills/
+cp -R .agents/skills/salable-* ~/.agents/skills/
 ```
 
-Codex usually detects skill changes automatically. If the skill does not appear, restart Codex.
+Codex agent profiles are local configuration files, so install them manually:
+
+```bash
+git clone https://github.com/Salable/salable-codex-skills.git
+cd salable-codex-skills
+mkdir -p ~/.codex/agents
+cp .codex/agents/*.toml ~/.codex/agents/
+```
+
+If your Codex config does not already include agent runtime settings, merge `.codex/config.toml` into your local Codex config rather than overwriting existing settings.
+
+## Project-Scoped Install
+
+For a single app repo, copy the whole skill and agent layout into that project:
+
+```bash
+git clone https://github.com/Salable/salable-codex-skills.git /tmp/salable-codex-skills
+cd /path/to/your/app
+cp -R /tmp/salable-codex-skills/.agents .
+cp -R /tmp/salable-codex-skills/.codex .
+```
+
+Restart Codex if the new skills or agents do not appear automatically.
+
+## Recommended Flow
+
+1. Run `/salable-init` to confirm credentials, MCP setup, stack readiness, and current project state.
+2. Run `/salable-design` to define the owner/grantee model, entitlement map, pricing model, plans, and Test Mode catalog resources.
+3. Run `/salable-develop` to integrate the app with auth-backed checkout, return routes, account/billing pages, entitlement checks, and verification.
+
+For larger implementation work, delegate the design/catalog portion to `salable_design_agent` and the application integration portion to `salable_develop_agent`.

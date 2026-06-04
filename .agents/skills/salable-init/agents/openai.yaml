@@ -1,0 +1,4 @@
+interface:
+  display_name: "Salable Init"
+  short_description: "Check local project for Salable readiness and next steps"
+  default_prompt: "Use $salable-init to check this project for Salable API keys, MCP setup, docs reachability, framework readiness, and next steps."

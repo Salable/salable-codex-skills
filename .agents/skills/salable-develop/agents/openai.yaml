@@ -1,0 +1,4 @@
+interface:
+  display_name: "Salable Develop"
+  short_description: "Integrate Salable billing into apps"
+  default_prompt: "Use $salable-develop to integrate known Salable product, plan, entitlement, checkout, usage, and webhook IDs into this app, including the auth-backed owner/grantee mapping, pricing page, checkout route, payment return routes, and account/billing surface needed to take payment when checkout is in scope."
